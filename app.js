@@ -1,13 +1,19 @@
-let arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+function sortByBirth(arr) {
+  arr.sort(function (a, b) {
+    let yearA = Number(a.split(", ")[1]);
+    let yearB = Number(b.split(", ")[1]);
+    return yearA - yearB;
+  });
 
-let first = arr[0];
-let second = arr[1];
-let newArr = [];
-
-for (let i = 2; i < arr.length; i++) {
-  newArr.push(arr[i]);
+  return arr;
 }
 
-console.log(first);
-console.log(second);
-console.log(newArr);
+let people = [
+  "Alan Turing, 1912",
+  "Steve Jobs, 1955",
+  "Steve Wozniak, 1950",
+  "Brendan Eich, 1961",
+  "John von Neumann, 1903"
+];
+
+console.log(sortByBirth(people));
